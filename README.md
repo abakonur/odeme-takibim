@@ -1,11 +1,8 @@
-# Ödeme Takibim — Supabase bağlantılı sürüm
-
-- `js/config.js` içinde Project URL ve Publishable key yapılandırılmıştır.
-- Project URL `/rest/v1/` eki olmadan `https://gdrmikqxjqxfcgdremyj.supabase.co` biçimindedir.
-- Publishable key tarayıcıda kullanılmak için tasarlanmıştır. Secret/service_role anahtarı kullanmayın.
-- `supabase/schema.sql` içindeki SQL (özellikle `user_id` için `default auth.uid()`) Supabase SQL Editor'da çalıştırılmalıdır.
-- Authentication > URL Configuration bölümünde yayına alacağınız domaini Site URL ve Redirect URLs alanlarına ekleyin.
-- Klasörü Vercel gibi statik hosting'e yayınlayın. `index.html` dosyasını doğrudan file:// ile açmak yerine localhost veya yayın URL'si kullanın.
-- E-posta doğrulaması açıksa kayıt sonrası e-postadaki bağlantıya tıklayın.
-
-RLS politikaları her kullanıcıya yalnızca `auth.uid() = user_id` olan kayıtları gösterir. Yayına almadan önce iki ayrı test hesabıyla veri ayrımını test edin.
+# Ödeme Takibim v6 Cloud — test sürümü
+Mevcut Supabase projesi ve hesapları kullanılır. Eski payment_items ve localStorage okunmaz. Her hesap boş başlar. JSON yedek geri yükleme isteğe bağlıdır.
+1. Supabase SQL Editor'da supabase-v6.sql çalıştır.
+2. GitHub'da main dışında v6-cloud adlı dal oluştur. Paket içindeki dist klasörü ve vercel.json dosyasını dalın köküne yükle. Mevcut main dalını değiştirme.
+3. Vercel Preview dağıtımını aç. Gerekirse Output Directory dist ve Framework Other seç. Mevcut Production ayarını değiştirme. Mevcut hesapla giriş yap.
+4. Ödeme ekle/düzenle/sil, kısmi ödeme, taksit, Excel, yedek, iki hesap ve iki cihaz testleri yap. Diğer cihazda Verileri yenile kullan. Aynı anda düzenleme çakışırsa kayıt reddedilir; formu kapatıp yenile.
+5. Testler başarılı olmadan main ile birleştirme.
+Canlı Supabase ve tarayıcı testi yapılmadı. Orijinal eski düzeltme öncesi yerel yedek düğmesi kullanılmaz; normal JSON yedek korunur.
